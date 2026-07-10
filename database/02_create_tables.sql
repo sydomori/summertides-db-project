@@ -52,3 +52,10 @@ CREATE TABLE tickets (
     FOREIGN KEY (attendee_id) REFERENCES attendees (attendee_id)
         ON DELETE CASCADE
 );
+
+CREATE TABLE vendors (
+    vendor_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    name            TEXT NOT NULL,
+    category        TEXT NOT NULL,
+    rating          REAL CHECK (rating >= 0 AND rating <= 5)
+);
