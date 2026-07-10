@@ -71,3 +71,9 @@ CREATE TABLE sales (
     FOREIGN KEY (attendee_id) REFERENCES attendees (attendee_id)
         ON DELETE CASCADE
 );
+
+CREATE TABLE sponsors (
+    sponsor_id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    name                  TEXT NOT NULL UNIQUE,
+    contribution_amount   REAL NOT NULL CHECK (contribution_amount >= 0)
+);
