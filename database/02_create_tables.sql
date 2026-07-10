@@ -41,3 +41,14 @@ CREATE TABLE performances (
         ON DELETE CASCADE,
     CHECK (end_time > start_time)
 );
+
+CREATE TABLE tickets (
+    ticket_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    attendee_id     INTEGER NOT NULL,
+    ticket_type     TEXT NOT NULL CHECK (ticket_type IN ('Regular', 'VIP', 'Backstage')),
+    price           REAL NOT NULL CHECK (price >= 0),
+    purchase_date   TEXT NOT NULL DEFAULT (date('now')),
+    festival_day    TEXT NOT NULL,
+    FOREIGN KEY (attendee_id) REFERENCES attendees (attendee_id)
+        ON DELETE CASCADE
+);
