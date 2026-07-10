@@ -77,3 +77,13 @@ CREATE TABLE sponsors (
     name                  TEXT NOT NULL UNIQUE,
     contribution_amount   REAL NOT NULL CHECK (contribution_amount >= 0)
 );
+
+CREATE TABLE stage_sponsors (
+    stage_id        INTEGER NOT NULL,
+    sponsor_id      INTEGER NOT NULL,
+    PRIMARY KEY (stage_id, sponsor_id),
+    FOREIGN KEY (stage_id) REFERENCES stages (stage_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (sponsor_id) REFERENCES sponsors (sponsor_id)
+        ON DELETE CASCADE
+);
