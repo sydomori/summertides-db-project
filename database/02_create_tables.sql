@@ -14,3 +14,10 @@ CREATE TABLE attendees (
     city            TEXT NOT NULL,
     date_registered TEXT NOT NULL DEFAULT (date("now")) 
 );
+
+CREATE TABLE artists (
+    artist_id       INTEGER PRIMARY KEY AUTOINCREMENT,
+    name            TEXT NOT NULL,
+    genre           TEXT NOT NULL,
+    country         TEXT NOT NULL
+);
