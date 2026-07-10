@@ -59,3 +59,15 @@ CREATE TABLE vendors (
     category        TEXT NOT NULL,
     rating          REAL CHECK (rating >= 0 AND rating <= 5)
 );
+
+CREATE TABLE sales (
+    sale_id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    vendor_id       INTEGER NOT NULL,
+    attendee_id     INTEGER NOT NULL,
+    amount          REAL NOT NULL CHECK (amount > 0),
+    sale_date       TEXT NOT NULL DEFAULT (date('now')),
+    FOREIGN KEY (vendor_id) REFERENCES vendors (vendor_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (attendee_id) REFERENCES attendees (attendee_id)
+        ON DELETE CASCADE
+);
