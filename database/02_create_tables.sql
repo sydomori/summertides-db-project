@@ -21,3 +21,9 @@ CREATE TABLE artists (
     genre           TEXT NOT NULL,
     country         TEXT NOT NULL
 );
+
+CREATE TABLE stages (
+    stage_id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    name            TEXT NOT NULL UNIQUE,
+    capacity        INTEGER NOT NULL CHECK (capacity > 0)
+);
