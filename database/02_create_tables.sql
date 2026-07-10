@@ -27,3 +27,17 @@ CREATE TABLE stages (
     name            TEXT NOT NULL UNIQUE,
     capacity        INTEGER NOT NULL CHECK (capacity > 0)
 );
+
+CREATE TABLE performances (
+    performance_id    INTEGER PRIMARY KEY AUTOINCREMENT,
+    artist_id         INTEGER NOT NULL,
+    stage_id          INTEGER NOT NULL,
+    performance_date  TEXT NOT NULL,
+    start_time        TEXT NOT NULL,
+    end_time          TEXT NOT NULL,
+    FOREIGN KEY (artist_id) REFERENCES artists (artist_id)
+        ON DELETE CASCADE,
+    FOREIGN KEY (stage_id) REFERENCES stages (stage_id)
+        ON DELETE CASCADE,
+    CHECK (end_time > start_time)
+);
