@@ -1,6 +1,6 @@
 #Create all tables
 
-PRAGMA foreign_keys = ON
+PRAGMA foreign_keys = ON;
 
 #atendees TABLE
 
@@ -12,7 +12,7 @@ CREATE TABLE attendees (
     phone           TEXT,
     age             INTEGER CHECK (age >= 18 AND age <= 35),
     city            TEXT NOT NULL,
-    date_registered TEXT NOT NULL DEFAULT (date("now")) 
+    date_registered TEXT NOT NULL DEFAULT (date('now')) 
 );
 
 CREATE TABLE artists (
